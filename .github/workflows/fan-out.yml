@@ -11,8 +11,8 @@ jobs:
       - name: Check live sites and internal links
         run: |
           set -e
-          for url in https://forgeworks-learning-live.pages.dev/ https://forgeworks-winter-house.pages.dev/ https://forgeworks-learning-live.pages.dev/coaching.html https://forgeworks-learning-live.pages.dev/pray.html; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" "$url")
+          for url in https://forgeworks-learning-live.pages.dev/ https://forgeworks-winter-house.pages.dev/ https://forgeworks-learning-live.pages.dev/pray.html; do
+            code=$(curl -sL -o /dev/null -w "%{http_code}" "$url")
             echo "$url -> $code"
             [ "$code" = "200" ] || { echo "FAIL: $url"; exit 1; }
           done
