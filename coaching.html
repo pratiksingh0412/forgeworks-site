@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two projects, one idea · ForgeWorks coding studio</title>
+<meta name="description" content="Choose from 6 coding topics. Try a guided example and a new problem, check your work and take the Python projects home for free.">
+<meta property="og:title" content="Can you catch the bug before you run the code?"><meta property="og:description" content="Six paired coding challenges for families. Try one together, then solve its twin."><meta property="og:image" content="https://forgeworks-winter-house.pages.dev/family.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111529;color:#fffaef;font:17px/1.56 system-ui,-apple-system,sans-serif}header,main,footer{width:min(1160px,91%);margin:auto}header,nav,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{padding:24px 0;border-bottom:1px solid #ffffff30}header strong{font-size:23px;letter-spacing:-.055em}header strong small{font:500 12px system-ui;display:block;letter-spacing:0;color:#c8cfe1}a{color:#b0ead8;text-underline-offset:4px}header a{color:inherit;text-decoration:none}header a:last-child{color:#ffc495;font-weight:640}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;letter-spacing:-.048em}h1{font-size:clamp(40px,5.1vw,74px);max-width:18ch;margin:10px 0 20px}h1 span{color:#ffad72}h2{font-size:clamp(29px,3.3vw,44px)}h3{font-size:24px}p{max-width:66ch;color:#d2d9ea;margin:10px 0 16px}.intro{padding:clamp(28px,5vw,65px) 0 23px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}.eyebrow,legend{font:700 13px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em;color:#ffbe8c}.guide{padding:8px 0 8px 28px;border-left:2px solid #91d4bd}.guide p{margin-bottom:5px}.guide b{color:#c7f2dc}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}button,select,.cta{cursor:pointer;border:1px solid #8e97b2;background:#202840;padding:10px 16px;border-radius:9px;font-weight:660;line-height:1.4}.cta{text-decoration:none;display:inline-block}button:hover,button[aria-pressed=true],.cta:hover,button.run{background:#ffbd89;color:#281a2c;border-color:#ffbd89}button[aria-pressed=true]:before{content:"✓ ";font-weight:700}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #4bb2e6;outline-offset:4px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}nav{padding:10px 0 20px;justify-content:flex-start}nav button,.row button,.cta{font-size:15px}.panel{background:#202842;border-radius:19px;overflow:hidden}.panel .bar{padding:17px 23px}.bench{display:grid;grid-template-columns:1fr 1fr}.left,.right{padding:clamp(20px,3.5vw,40px);min-width:0}.left{background:#fff8ec;color:#1a2941}.left p{color:#34435c}.left .eyebrow,.left legend{color:#165950}pre{font:500 clamp(14px,1.43vw,19px)/1.6 ui-monospace,monospace;color:#b7fadf;background:#111728;padding:20px;border-radius:11px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:14px}fieldset{padding:0;margin:15px 0;border:0;min-width:0}legend{margin:0 0 10px;padding:0}.left select{background:white;color:#172d44;border:1px solid #969db0;font:650 16px ui-monospace,monospace;width:100%;margin-top:7px}.left button{background:#104e46;color:white;border:1px solid #104e46}.left button:hover{background:#15334f}label{display:block;cursor:pointer}.choice{display:flex;align-items:center;gap:9px;padding:8px 10px;background:#fff;border:1px solid #cbd0d2;border-radius:7px;font-size:16px}.choice:has(input:checked){border-color:#114a42;background:#dff2e8}input{accent-color:#14433e;width:18px;height:18px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:13px}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid #ffffff31;font-size:15px}th{color:#cdd7e8;font-size:13px}td:last-child{font-weight:700}.good{color:#a7eed2}.miss{color:#ffbc92}.right h3{margin:10px 0}.right details{margin:12px 0 18px}.right summary{cursor:pointer;color:#b9ecd8}.right p{font-size:16px}.right #status{border-left:3px solid #f8b785;padding-left:14px;color:#fff1db}.right .row{margin-top:14px}.footnote{font-size:.9rem;color:#bdc5db}
+#review{padding:48px 0 30px}.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-bottom:18px}.rgrid label{font-weight:620;font-size:16px}.rgrid textarea{width:100%;padding:13px;margin-top:8px;border:1px solid #758198;border-radius:8px;background:#1b233b;font-weight:400;resize:vertical}.rgrid textarea::placeholder{color:#b4c0d5}#suggest{color:#b0ead8}footer{padding:33px 0 58px;border-top:1px solid #ffffff29}footer p{font-size:15px}#report{display:none}.hidden,[hidden]{display:none!important}
+@media(max-width:830px){.intro,.bench,.rgrid{grid-template-columns:minmax(0,1fr)}.intro{gap:10px}.guide{padding:0 0 0 18px}.guide p{font-size:16px}nav{gap:7px}nav button{padding:9px 11px;font-size:14px}.panel .bar{padding:15px}.left,.right{padding:20px}.row button{font-size:14px}.row{gap:7px}td,th{font-size:13px;padding-inline:3px}header strong{font-size:19px}header a:last-child{font-size:14px}pre{padding:14px}.bar .row button{padding:9px 12px}}
+@media print{body{background:white}header,main,footer{display:none}#report{display:block;color:#122b33;font:16px/1.55 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;background:white}}
+</style></head>
+<body>
+<header><a href="https://forgeworks-learning-live.pages.dev/"><strong>ForgeWorks<small>by APERTURE Learning</small></strong></a><a href="#review">Project review ↓</a></header>
+<main>
+<div class="intro"><div><div class="eyebrow">Free coding studio &nbsp; / &nbsp; Ages 7–17</div><h1>Try it together.<br><span>Then try it solo.</span></h1><p><a href="/pray.html#build" style="color:inherit">Create a lantern for someone</a> or pick a topic. Predict what the code does, find a failing test and fix one line. Then use the same idea in a different project.</p></div>
+<aside class="guide"><b>For the grown-up beside the keyboard</b><p>Ask “Which input would prove you wrong?” Give your learner time to test it. On the second project, let them choose the next move. Try <a href="#patterns" id="easy">Patterns</a> for a visual start.</p></aside></div>
+<nav id="tracks" aria-label="Coding topic"></nav>
+<section class="panel" id="lesson"><div class="bar"><div class="row" id="steps"><button>1 &nbsp; Together</button><button>2 &nbsp; Solo</button></div><span id="count"></span></div>
+<div class="bench"><div class="left"><div class="eyebrow" id="concept"></div><h2 id="name"></h2><p id="purpose"></p>
+<pre id="code"></pre>
+<form id="try"><fieldset id="guess"><legend id="predict"></legend><div class="row" id="choices"></div></fieldset>
+<div id="change" hidden><label>Change the return line<select id="rule"></select></label><p id="challenge"></p></div>
+<button id="run">Run three tests →</button></form>
+<p id="notice" role="alert"></p>
+</div>
+<div class="right"><div class="eyebrow" id="round">Coach’s question</div><h3 id="ask"></h3>
+<div id="grid" hidden><table><thead><tr><th>Input</th><th>Goal</th><th>Actual</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="status" role="status"></p><details id="tip"><summary>Give me one hint</summary><p id="help"></p></details>
+<div class="row"><button id="next" class="run" hidden>Try it solo →</button><button id="py">Save starter .py ↓</button><button id="reset">Start over</button></div>
+<p class="footnote">The browser checks the rules shown here. Your Python 3 file includes the selected rule, six tests and a new challenge to edit in a code editor.</p>
+</div></div></section>
+<section id="review"><div class="eyebrow">Free project review &nbsp; / &nbsp; For families</div><h2>Can you show how you fixed it?</h2>
+<p>Use your results above or bring a project of your own. Tell the story in four lines. Your notes stay in this tab until you download or print them. Leave out contact details.</p>
+<div class="rgrid">
+<label>What did you want to build?<textarea rows="3" maxlength="600" placeholder="A badge that unlocks at ten points."></textarea></label>
+<label>Which example broke the first version?<textarea rows="3" maxlength="600" placeholder="At 10 the badge stayed locked. At 11 it opened."></textarea></label>
+<label>What did you change and why?<textarea rows="3" maxlength="600" placeholder="I used >= because 10 should count too."></textarea></label>
+<label>What should you test next?<textarea rows="3" maxlength="600" placeholder="Move the threshold to 20. Try 19, 20 and 21."></textarea></label>
+</div>
+<label>How much help did the learner need? &nbsp; <select id="support"><option>Not recorded</option><option>Followed a demonstration</option><option>Used a hint</option><option>Worked independently</option></select></label>
+<p id="suggest" aria-live="polite"></p>
+<div class="row"><button id="note" class="run">Save my review ↓</button><button id="print">Print or PDF</button><button id="offline">Save all 12 labs offline ↓</button></div>
+<p class="footnote">This is a self-review. Your notes go into your report only. The offline studio starts fresh and includes all six topics.</p>
+</section></main>
+<footer><h3>Want a coach to look at the code with you?</h3><p>Bring your test and a small project to a one-to-one online lesson. One hour is $65. Ask about availability and your coding tool before paying. Scheduling is separate.</p>
+<div class="row"><a class="cta" href="https://forgeworks-learning-live.pages.dev/?program=13">View the $65 lesson ↗</a><a href="mailto:clearlinegroupllc@gmail.com?subject=Private%20coding%20lesson%20availability">Email the team</a></div>
+<p>ForgeWorks by APERTURE Learning · All sales final except where required by law. <a href="https://forgeworks-learning-live.pages.dev/#method">See our teaching method</a></p></footer>
+<pre id="report"></pre>
+<script>
+const $=id=>document.getElementById(id)
+const plain='<!doctype html>\n'+document.documentElement.outerHTML
+const tracks=['Patterns','Python','Robotics','Design','Data','AI checks']
+const projects=[]
+function pair(title,id,arg,concept,brief,ask,hint,more,inputs,choices,correct){
+ projects.push({title,id,arg,concept,brief,ask,hint,more,inputs,choices,correct})
+}
+pair('The lantern wall','lights','rows','Repeating groups','Each row holds four lanterns. Show how many glow when you switch on every row.','If I add one row, how many lights should change?','Draw two rows of four dots. Compare that to adding four to the row count.','Change the design to six lights per row. Update the expected counts before changing the code.',[2,3,5,0,1,10],[['rows + 4',n=>n+4],['rows * 4',n=>n*4],['rows * 3',n=>n*3]],1)
+pair('Drums after dark','beats','bars','Repeating groups','A drum repeats a pattern of three beats in every bar. Count all the beats.','How can the same idea draw a picture and play a rhythm?','Clap three times for each bar. Test one bar, then two.','Arrange a drum break of four extra beats at the end. Change the expected results and test again.',[2,4,8,0,1,6],[['bars + 3',n=>n+3],['bars * 4',n=>n*4],['bars * 3',n=>n*3]],2)
+pair('The missing badge','unlock','score','Inclusive boundaries','A player earns a badge at 10 points or more. True means the badge appears.','Why does a test at exactly 10 matter?','Read > aloud as “greater than.” Where does that leave a player with exactly ten?','Move the target to 20. Test 19, 20 and 21 before running the program.',[10,9,11,0,21,8],[['score > 10',n=>n>10],['score == 10',n=>n===10],['score >= 10',n=>n>=10]],2)
+pair('The book club','is_short','pages','Inclusive boundaries','A weekend read can have up to 80 pages. Return True when the book qualifies.','Which pair of books separates “under” from “up to”?','Try the 80-page book and its 81-page sequel.','The club now accepts 50 to 80 pages. Add tests on both sides of each boundary.',[80,81,79,12,110,60],[['pages < 80',n=>n<80],['pages <= 80',n=>n<=80],['pages >= 80',n=>n>=80]],1)
+pair('Turn on a grid','heading','turns','Remainders','A simulated rover starts facing north. Every right turn is a quarter turn. Report 0 for north, 1 east, 2 south or 3 west.','Where does your pencil point after a full circle?','The % operator gives the remainder. Count the turns left over after full groups of four.','Start facing east instead. Predict where 0, 3 and 4 turns end.',[5,4,3,0,8,10],[['turns // 4',n=>Math.floor(n/4)],['turns % 4',n=>n%4],['turns + 1',n=>n+1]],1)
+pair('The sorting wheel','bin_number','steps','Remainders','A virtual wheel starts at bin 0. It cycles through bins 0, 1 and 2. Find the current bin after each advance.','When will the wheel reach bin 0 again?','A three-position wheel repeats every three steps.','Add a fourth bin and update the tests for a full cycle and one step beyond.',[4,6,2,0,8,12],[['steps // 3',n=>Math.floor(n/3)],['steps % 4',n=>n%4],['steps % 3',n=>n%3]],2)
+pair('Frame a photo','frame','width','Scale and offset','A square photo has a 6-pixel border on the left and right. Calculate its total width in pixels.','How many edges add to the width?','Trace the top edge with your finger. Count the left border, the photo and the right border.','Add a second frame of 2 pixels on each side. Draw the layers before coding.',[48,80,150,1,720,1000],[['width + 6',n=>n+6],['width * 2',n=>n*2],['width + 12',n=>n+12]],2)
+pair('Poster for two','poster','width','Scale and offset','Place two equal images side by side with one 8-pixel gap and no outside margin. Find the poster width.','Which part of your poster is counted only once?','Draw two boxes with one space between. Double the image width before adding the gap.','Fit three images with two gaps. Test the design on three different photo widths.',[40,90,128,1,8,400],[['(width + 8) * 2',n=>(n+8)*2],['width * 2 + 8',n=>n*2+8],['width + 8',n=>n+8]],1)
+pair('Print the zine','sheets','pages','Whole groups','One sheet fits four pages. Include an extra sheet when any pages are left over. Calculate the number of sheets.','What happens when a fifth page arrives?','// gives whole groups. Adding three before dividing by four includes a partial group and keeps exact groups unchanged.','Try eight pages per sheet. Test 7, 8, 9 and 16 pages.',[5,8,9,0,1,101],[['pages // 4',n=>Math.floor(n/4)],['(pages + 3) // 4',n=>Math.floor((n+3)/4)],['pages // 4 + 1',n=>Math.floor(n/4)+1]],1)
+pair('Pack the orders','boxes','items','Whole groups','One box holds six prints. Count the boxes needed to ship the entire order, including any partly filled box.','What is the smallest order that needs two boxes?','Check six items and seven items. The empty order should need zero boxes.','Count unused spaces after packing. Verify that a full box leaves zero spaces.',[7,12,17,0,6,99],[['items // 6 + 1',n=>Math.floor(n/6)+1],['items // 6',n=>Math.floor(n/6)],['(items + 5) // 6',n=>Math.floor((n+5)/6)]],2)
+pair('The rain detector','bring_umbrella','text','Checking a prediction','Build a simple keyword rule. Return True for rain or downpour, but False for “no rain”. All examples use lower case.','Which words make a false alarm? Which ones make us miss the rain?','A rule can miss a synonym or ignore a negation. Look for both failures. This is a hand-written rule, not a trained model.','Try “rainbow” and “no downpour”. Explain the failures, then test a rule using whole words.',["no rain","downpour","rain later","sunny","no rain today","expect a downpour"],[['"rain" in text',s=>s.includes('rain')],['("rain" in text or "downpour" in text) and "no rain" not in text',s=>(s.includes('rain')||s.includes('downpour'))&&!s.includes('no rain')],['"rain" in text or "downpour" in text',s=>s.includes('rain')||s.includes('downpour')]],1)
+pair('The ticket sorter','needs_help','note','Checking a prediction','Return True for a note about a leak or a drip. The phrase “fixed” closes the ticket. All examples use lower case.','What could go wrong if you test only messages with the word leak?','Try an unresolved drip and a fixed leak. Both reveal different errors.','Try “not fixed” or “leaky roof”. Write down the expected answer first. Where does the rule stop working?',["drip","leak fixed","leak","clean","drip fixed","slow drip"],[['"leak" in note',s=>s.includes('leak')],['"drip" in note or "leak" in note',s=>s.includes('drip')||s.includes('leak')],['("drip" in note or "leak" in note) and "fixed" not in note',s=>(s.includes('drip')||s.includes('leak'))&&!s.includes('fixed')]],2)
+const py=x=>typeof x==='boolean'?(x?'True':'False'):JSON.stringify(x)
+const key=i=>tracks[i].toLowerCase().replace(' ','-')
+let index=0,stats=projects.map(()=>({rule:0,attempts:0,hint:false,done:false,prediction:null}))
+const current=()=>projects[index],record=()=>stats[index]
+function mark(parent,active){[...$(parent).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)))}
+function header(){
+ const p=current()
+ $('code').textContent='def '+p.id+'('+p.arg+'):\n    return '+p.choices[record().rule][0]
+ if(index<2)$('code').textContent+='\n\n# '+(index?'One bar':'One row')+'   '+(index?'●  ●  ●':'◆  ◆  ◆  ◆')
+ $('count').textContent=stats.filter(s=>s.done).length+' of 12 solved in this tab'
+ $('py').textContent=record().done?'Save working .py ↓':'Save starter .py ↓'
+}
+function pick(n,focus=false){
+ index=n;const p=current(),s=record()
+ mark('tracks',Math.floor(n/2));mark('steps',n%2)
+ $('concept').textContent=p.concept
+ $('name').textContent=p.title;$('purpose').textContent=p.brief;$('ask').textContent=p.ask;$('help').textContent=p.hint;$('tip').open=false
+ $('round').textContent=n%2?'Think it through':'Coach’s question'
+ $('predict').textContent='What will the current code return for '+py(p.inputs[0])+'?'
+ $('choices').replaceChildren()
+ const predictions=[...new Set([0,1,2].map(i=>py(p.choices[i][1](p.inputs[0]))))].sort()
+ if(predictions.length===1)predictions.push('None')
+ predictions.forEach(v=>{const label=document.createElement('label'),b=document.createElement('input');b.type='radio';b.name='prediction';b.value=v;b.required=true;label.className='choice';label.append(b,document.createTextNode(v));$('choices').append(label)})
+ $('rule').replaceChildren(...p.choices.map(([v],j)=>new Option(j===0?'Original · '+v:v,j)))
+ $('rule').value=s.rule;$('rule').setAttribute('title',p.choices[s.rule][0])
+ $('challenge').textContent='Choose a return expression. Check the line above before running it.'
+ $('notice').textContent='';$('guess').hidden=!!s.attempts;$('guess').disabled=!!s.attempts;$('change').hidden=!s.attempts
+ $('grid').hidden=!s.attempts;$('next').hidden=true;$('run').textContent=s.attempts?'Test my change →':'Run three tests →'
+ $('status').textContent='First predict what the existing line will do, even if you think the result should be different.'
+ if(s.dirty){$('grid').hidden=true;$('status').textContent='Ready to test the new rule.'}else if(s.attempts)results()
+ header();review()
+ if(focus)$('lesson').scrollIntoView({block:'start'})
+}
+function results(){
+ const p=current(),s=record(),first=s.attempts===1
+ const values=p.inputs.map(x=>[x,p.choices[p.correct][1](x),p.choices[s.rule][1](x)])
+ const pass=values.every(([,a,b])=>a===b)
+ $('rows').replaceChildren()
+ for(const [x,a,b] of values.slice(0,pass?6:3)){
+ const row=$('rows').insertRow()
+ for(const v of [py(x),py(a),py(b),a===b?'Pass':'Fix'])row.insertCell().textContent=v
+ row.lastChild.className=a===b?'good':'miss'
+ }
+ const [x,a,b]=values.find(([,a,b])=>a!==b)||[]
+ $('status').textContent=(first?(s.prediction===py(values[0][2])?'You predicted the original output. ':'Your prediction was '+s.prediction+'. The code returned '+py(values[0][2])+'. '):'')+(pass?'All six checks pass. Explain one test to someone else. Now make it yours. '+p.more:'For '+py(x)+', we wanted '+py(a)+' and got '+py(b)+'. Change one line and run again.')
+ s.done=pass;$('next').hidden=!pass;$('next').textContent=index%2?'Write my review ↓':'Try it solo →'
+ $('next').onclick=()=>index%2?$('review').scrollIntoView():pick(index+1,true)
+}
+$('try').onsubmit=e=>{
+ e.preventDefault();const s=record()
+ if(!s.attempts)s.prediction=new FormData(e.target).get('prediction')
+ s.attempts++;s.dirty=false;pick(index)
+ if(innerWidth<=830)$('grid').scrollIntoView({block:'center'})
+}
+$('rule').onchange=e=>{record().rule=Number(e.target.value);record().done=false;record().dirty=true;$('grid').hidden=true;$('next').hidden=true;$('status').textContent='Ready to test the new rule.';e.target.title=current().choices[record().rule][0];header();review()}
+$('tip').ontoggle=()=>{if($('tip').open)record().hint=true}
+$('reset').onclick=()=>{stats[index]={rule:0,attempts:0,hint:false,done:false,prediction:null};pick(index)}
+function chooseTrack(i){if(location.protocol!=='file:')history.replaceState(null,'','#'+key(i));pick(i*2,true)}
+tracks.forEach((t,j)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>chooseTrack(j);$('tracks').append(b)})
+$('easy').onclick=e=>{e.preventDefault();chooseTrack(0)}
+Array.from($('steps').children).forEach((b,i)=>b.onclick=()=>pick(index-index%2+i,true))
+function save(name,content,type='text/plain;charset=utf-8'){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000)
+}
+function python(){
+ const p=current(),s=record()
+ return '# '+p.title+' | ForgeWorks\n# '+p.brief+'\n# Try this next. '+p.more+'\n\ndef '+p.id+'('+p.arg+'):\n    return '+p.choices[s.rule][0]+'\n\ncases = [\n'+p.inputs.map(x=>'    ('+py(x)+', '+py(p.choices[p.correct][1](x))+'),').join('\n')+'\n]\npassed = 0\nfor value, expected in cases:\n    actual = '+p.id+'(value)\n    correct = actual == expected\n    passed += int(correct)\n    print("PASS" if correct else "REVISE", value, "expected", expected, "got", actual)\nprint(passed, "of", len(cases), "passed")\n'
+}
+$('py').onclick=()=>save(current().id+'.py',python())
+const fields=Array.from(document.querySelectorAll('textarea'))
+function review(){
+ const i=fields.findIndex(t=>!t.value.trim())
+ $('suggest').textContent=['Start by naming the person who will use your project and what they need.','Add an example with an input, the expected result and the result you got.','Explain how the change fixed the example. Read your new rule aloud.','Change one detail. What new input would you test first?'][i]||($('support').selectedIndex<3?'Next step · Try a smaller version with one fewer hint.':'Next step · Teach it to someone else, then try a new case without looking at the original.')
+}
+fields.forEach(f=>f.oninput=review);$('support').onchange=review
+function report(){
+ return ['ForgeWorks · Project review',new Date().toLocaleDateString(),'',
+ ...fields.map((t,j)=>t.parentNode.firstChild.textContent+'\n'+(t.value.trim()||'______________________________')+'\n'),
+ 'Support · '+$('support').value,$('suggest').textContent,'','Practice in this tab',
+ ...stats.map((s,i)=>s.attempts?projects[i].title+' · '+(s.done?'6 checks passed':'In progress')+' · '+s.attempts+' runs'+(s.hint?' · hint opened':'')+'\nCurrent rule  '+projects[i].choices[s.rule][0]:'').filter(Boolean),
+ '','Family prompt · Which test would catch the old mistake?'].join('\n')
+}
+$('note').onclick=()=>save('project-review.txt',report())
+$('print').onclick=()=>{window.print()}
+window.onbeforeprint=()=>{$('report').textContent=report()}
+$('offline').onclick=()=>save('ForgeWorks-coding-studio.html',plain,'text/html;charset=utf-8')
+const start=tracks.findIndex((_,i)=>location.hash==='#'+key(i))
+pick(start<0?0:2*start)
+</script></body></html>

@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForgeWorks · First Light and the free lantern coding lab</title>
+<meta name="description" content="Take a quiet minute with God. Explore the Bible and Sri Guru Granth Sahib through separate reflections, code a lantern, create a blessing card and serve someone today.">
+<meta name="theme-color" content="#071c26"><meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://forgeworks-learning-live.pages.dev/pray">
+<meta property="og:title" content="ForgeWorks · First Light"><meta property="og:description" content="Seven original prayers, seven acts of service and a blessing you can give away. Free for anyone.">
+<meta property="og:image" content="https://forgeworks-winter-house.pages.dev/dawn.webp"><link rel="icon" href="/forge.svg">
+<style>
+:root{color-scheme:dark;--gold:#ffd697;--cream:#fff7e6;--soft:#d3ddd9;--line:#abccd43b;--sea:#061923}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sea);color:var(--cream);font:17px/1.56 system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(88%,1150px);margin:auto}
+a,button{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+button,.gold{background:none;border:1px solid #f3dfb782;display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:12px 21px;font:550 15px/1.35 system-ui;cursor:pointer;border-radius:35px;text-decoration:none;transition:background .18s}
+button:hover,a:hover{color:var(--gold);border-color:var(--gold)}
+.gold,button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0a2430}
+.gold:hover,button[aria-pressed=true]:hover{background:#ffedcb;color:#041923}
+.text{border:0;padding:0 3px;text-decoration:underline;text-decoration-color:#f9d8a566}
+:focus-visible{outline:3px solid #70d7ff;outline-offset:4px}
+.top,.brand,.top nav,.actions,.row,.eyeline,footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top,.row,.eyeline{justify-content:space-between}
+.top{min-height:79px;padding-block:10px}
+.brand{font:28px Georgia,serif;letter-spacing:-.035em;text-decoration:none;gap:11px}
+.top nav{font-size:15px;gap:38px}.top a{text-decoration:none}
+#moment{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(513px,41vw,740px);padding:4vw 0;background:#071b24}
+#dawn,#moment:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%;z-index:-2}
+#moment:before{content:"";background:linear-gradient(90deg,#01141de6,#081e30a1 38%,transparent 69%);z-index:-1}
+#words{width:min(54%,570px)}
+small,figcaption{color:var(--gold);font:650 11px/1.55 system-ui;letter-spacing:.2em;text-transform:uppercase}
+h1,h2,h3{margin:0;font:normal 3rem/1.04 Georgia,serif;letter-spacing:-.047em;text-wrap:balance}
+h1{font-size:clamp(56px,5.75vw,96px);margin:19px 0 13px;line-height:.99}
+h2{font-size:clamp(41px,4.25vw,68px);margin:17px 0 25px}
+h3{font-size:clamp(32px,3.2vw,49px);margin:17px 0}
+h3 a{text-decoration-color:#e5c58d77}
+p{color:var(--soft);max-width:58ch;text-wrap:pretty;margin:0 0 20px}
+#prayer{font:normal clamp(20px,1.6vw,26px)/1.4 Georgia,serif;color:#fff4da;max-width:38ch;margin:22px 0 32px}
+.progress{margin:27px 0 9px;height:2px;background:#d0dddb5e}
+#bar{background:var(--gold);height:100%;width:0}.row{align-items:start;flex-wrap:nowrap;font-size:14px;color:#fff3db;min-height:44px}
+time{font-variant-numeric:tabular-nums}
+.days{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--line)}
+.days a{text-decoration:none;display:grid;gap:6px;padding:26px 6px 26px 0;color:#b9cccf;border-top:3px solid transparent}
+.days a:hover,.days [aria-current]{border-top-color:var(--gold);color:var(--gold)}.days small{color:inherit;font-size:10px}
+#read,#art,#groups,.about{padding-block:clamp(50px,7vw,115px)}
+.intro{font-size:18px;max-width:64ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,105px)}
+.readings{margin-block:44px 26px}.readings section{border-top:1px solid var(--line);padding-top:28px}
+aside{background:#11333d;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:27px;padding:32px 4%}
+aside p{margin:10px 0 0;color:#fff8e7;font:23px/1.45 Georgia,serif;max-width:55ch}aside a{flex-shrink:0}
+#linkStatus:empty{margin:0}
+#art{background:#f6efdf;color:#102e37;color-scheme:light}#art p{color:#304b51}#art small,figcaption{color:#6b4b21}
+label{display:block;font-size:15px;font-weight:600;margin:14px 0 7px}
+textarea,input{display:block;color:inherit;font:17px/1.55 system-ui;padding:11px 14px;border-radius:5px;background:#fffcf3;border:1px solid #34596588;width:100%;resize:vertical}
+#art .actions{margin:19px 0;gap:12px}#art button{border-color:#42636b88;color:#102f35;padding:10px 16px}
+#art #save,#palette button[aria-pressed=true],#art button:hover{color:#fffaef;background:#133943}
+#art .text{padding-inline:0;text-decoration-color:currentColor}#art .text:hover{background:none;color:#72501b}
+#art .fine,figcaption,footer{font-size:14px}
+figure{margin:0;align-self:center;justify-self:center;width:min(100%,422px)}
+#sky{display:block;width:100%;height:auto;box-shadow:0 17px 40px #452f1436;border-radius:5px}
+figcaption{margin-top:23px;font-weight:500;letter-spacing:.09em;text-align:center;font-size:11px}
+.steps div{border-top:1px solid var(--line);padding-top:16px}.steps p{margin:8px 0 22px}#groups .actions{margin-top:30px}
+.about{border-block:1px solid var(--line);padding-block:50px}.about h2{font-size:38px}.about p{max-width:78ch}
+footer .wrap{padding-block:34px;gap:18px 28px}footer span{margin-right:auto;color:var(--gold)}
+@media(max-width:960px){.days a{font-size:15px}#words{width:62%}.actions{gap:11px}aside p{font-size:21px}.two{gap:35px}#moment:before{background:linear-gradient(90deg,#01141def,#061f2ab8 45%,transparent 88%)}}
+@media(max-width:760px){
+.wrap{width:89%}.top{min-height:67px}.brand{font-size:23px;gap:7px}.brand svg{width:30px}.top nav{gap:15px;font-size:14px}
+#moment{padding:clamp(198px,49vw,335px) 0 21px}#dawn,#moment:before{object-position:81% 50%;height:clamp(299px,73vw,455px)}#moment:before{height:clamp(301px,74vw,460px);background:linear-gradient(transparent 37%,#071b24 99%)}
+#words{width:100%}h1{font-size:clamp(43px,10vw,63px);margin:16px 0}#prayer{margin:18px 0 24px;font-size:21px}
+.days{display:flex;flex-wrap:wrap;gap:6px;padding:13px 0 20px}.days a{display:flex;align-items:center;padding:10px;font-size:14px;min-height:42px;border:1px solid var(--line);border-radius:6px;flex:auto;justify-content:center;gap:6px}
+.days a[aria-current]{border-color:var(--gold)}.days small{letter-spacing:0}
+.two{grid-template-columns:minmax(0,1fr)}
+.readings{gap:12px;margin-block:30px 17px}.readings section{padding-top:20px}
+aside{display:block;padding:24px}aside a{margin-top:20px}
+button,.gold{font-size:14px;padding:11px 16px}.progress{margin-top:19px}footer span{width:100%}
+}
+@media(max-width:490px){.top{gap:10px}.top nav{font-size:13px;gap:12px}.top .brand{font-size:21px}.top .brand svg{width:24px}.days a{padding:9px 6px}.days small{display:none}.actions{gap:8px}.eyeline .text{font-size:13px}small{font-size:10px}}
+@media(max-width:373px){.top nav{gap:10px}.brand svg{display:none}.top nav a:first-child{display:none}.top nav a{padding-block:10px}.days a{font-size:13px}.actions .text{min-height:34px}.actions button{font-size:13px;padding:10px 13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+#film{background:linear-gradient(125deg,#111c36,#162938 65%,#473128);padding-block:clamp(48px,6vw,98px)}
+#film video{width:min(100%,300px);height:auto;aspect-ratio:9/16;justify-self:center;border-radius:7px;box-shadow:0 17px 71px #0008}
+#film .two{align-items:center}
+#film p{font:clamp(22px,2.2vw,33px)/1.45 Georgia,serif;color:#fff1d2}
+#film .filmNote{font:15px/1.55 system-ui;color:var(--soft);margin-top:24px;max-width:50ch}
+#film .actions{margin-top:35px;gap:22px}
+#paper{display:inline-flex;color:#ffe3b1;align-items:center;text-underline-offset:5px;padding-block:10px;min-height:44px}
+.eyeline .actions{gap:5px 23px;font:550 15px/1.3 system-ui}
+@media(max-width:720px){.eyeline{gap:4px;align-items:start;flex-direction:column}.eyeline .actions{font-size:14px}.top nav{gap:11px}.top a{font-size:13px}.top a.brand{font-size:21px}}
+@media(max-width:409px){.top a.brand svg{display:none}.top nav a:first-child{display:none}}
+
+.about h3{font-size:29px;margin-top:32px}
+
+/* A quiet first minute */
+#words .actions{display:flex;align-items:center;gap:12px}
+#words .actions button,#words select{font:600 15px system-ui;min-height:48px;padding-inline:22px;cursor:pointer}
+#words select{appearance:none;color:#fff4db;border:1px solid #ffdaa781;border-radius:50px;padding-right:38px;background:#031923ba url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='m1 1 6 6 6-6' fill='none' stroke='%23ffe0b0' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 15px center}
+#words select option{color:#fff;background:#081b26}
+#words #reset{min-height:42px;padding:0 3px}
+#words time{color:var(--gold);font:16px Georgia,serif;font-variant-numeric:tabular-nums}
+#words .progress{margin:22px 0 10px}
+#words .row{min-height:30px}
+#words #prompt{font-size:15px}
+#carry{display:inline-flex;align-items:center;color:#ffdfac;min-height:43px;font-weight:550}
+#moment.waiting h1{font-size:clamp(39px,4.2vw,70px);line-height:1.06}
+#moment.waiting #prayer{font:18px/1.5 system-ui;color:#f1f1de;margin:18px 0 25px}
+#moment.waiting:before{background:linear-gradient(90deg,#01141de8,#081e30bf 43%,transparent 80%)}
+#moment.running #bar{box-shadow:0 0 13px #ffb563}
+#moment.running .progress{background:#dde8f270}
+#why{display:block;margin-top:29px;color:#cfb487}
+.days{border-top:none}.days a{padding:20px 8px 26px 0;gap:7px}
+.days a small{color:#b6caca;letter-spacing:.11em;font-size:10px}.days a[aria-current] small{color:#ffda9d}
+.days strong{font:normal clamp(17px,1.37vw,22px)/1.2 Georgia,serif;max-width:13ch}
+#art .postcard{margin:15px 0 20px;border-block:1px solid #25494c41;padding-block:13px}
+#art .postcard p{font-size:14px;line-height:1.45;margin:0 0 11px}
+#art .postcard .actions{margin:0}
+#art #giveLink{background:#133943;color:#fff3ce}
+#manual{margin-top:10px}
+html:has(#letter[open]){overflow:hidden}
+#letter{color:var(--cream);padding:0;border:none;max-width:100%;max-height:100%;width:100%;height:100%;background:radial-gradient(ellipse at 50% 100%,#2d4652,#061725 67%);overscroll-behavior:contain}
+#letter::backdrop{background:#071c29}
+.mailbox{box-sizing:border-box;position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:68px 6% 30px;text-align:center;background-image:radial-gradient(ellipse at 26% 14%,#ffe0ab80 0.5px,transparent 1.4px),radial-gradient(ellipse at 74% 63%,#fffae778 0.6px,transparent 1.4px);background-size:91px 149px,145px 179px}
+#sealed{width:min(100%,560px)}
+#giftName{font:italic clamp(35px,5vw,67px)/1.1 Georgia,serif;margin:18px 0 30px;letter-spacing:-.025em}
+#unseal{display:flex;flex-direction:column;align-items:center;background:none;padding:0;border:none;border-radius:12px;margin:auto;gap:34px;width:min(96%,377px)}
+#unseal svg{width:100%;height:auto;filter:drop-shadow(0 24px 26px #020d18bd)}
+#unseal:hover .gold{background:#ffecc5}
+#dismiss{position:absolute;right:20px;top:16px;width:44px;min-height:44px;padding:0;font:24px Georgia}
+#keepsake{display:block;border-radius:6px;box-shadow:0 27px 58px #0007;margin:0 auto 25px;width:min(84vw,43svh,440px);height:auto}
+#letterNote{margin:17px 0 0;font-size:15px;color:#fff5e4}
+#revealed .actions{justify-content:center}
+@media(prefers-reduced-motion:no-preference){
+ #moment.running #opening{animation:rise26 .8s both}
+ #revealed{animation:rise26 .8s both}
+ #unseal svg{transition:transform .35s}
+ #unseal:hover svg{transform:translateY(-6px)}
+ @keyframes rise26{from{opacity:.1;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media(max-width:760px){
+ #words .actions{gap:8px}
+ #words .actions button,#words select{font-size:14px;padding-inline:15px}
+ #words select{padding-right:31px;background-position:right 11px center}
+ #words .progress{margin-top:18px}
+ #words .row{min-height:40px}
+ #moment{padding-bottom:12px}
+ #moment.waiting:before{background:linear-gradient(transparent 34%,#071b24 99%)}
+ #moment.waiting #prayer{font-size:17px}
+ #why{margin-top:15px}
+ .days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;padding:10px 0;border:0}
+ .days a{padding:12px 1px;justify-content:start;border:0;border-bottom:1px solid var(--line);border-radius:0;gap:8px}
+ .days [aria-current]{border-color:#ffd697}.days small{display:block;font-size:10px}.days strong{max-width:none;font-size:16px}.days a:last-child{grid-column:span 2}
+ .days a small{display:block;width:16px;font-size:10px}
+ #art .postcard .actions{gap:8px}#art .postcard .actions button{font-size:14px;padding:10px}
+ #giftName{font-size:36px}
+ #words #reset{padding-inline:0}
+}
+@media(max-width:380px){#words .actions button,#words select{font-size:13px;padding-inline:12px}#words select{padding-right:30px}.days strong{font-size:15px}#words .actions{gap:7px}}
+
+#words time{white-space:nowrap;flex:none;min-width:4ch;text-align:right}
+#giftName{overflow-wrap:anywhere}
+#letter :focus-visible{outline:2px solid #ffe4b5;outline-offset:6px}
+#letter #unseal:focus-visible{outline:none}
+#unseal:focus-visible span{outline:2px solid #ffe4b5;outline-offset:5px}
+#letter #revealed:focus{outline:none}
+#letter #revealed{max-width:100%}
+#letter #keepsake{max-width:100%}
+#art #shareLink{background:#133943;color:#fff3ce}
+#art .postcard #shareLink:not([hidden]) ~ #giveLink{background:none;color:inherit;border:0;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:420px){#art .postcard #shareLink:not([hidden]) ~ #giveLink{padding-inline:2px}}
+
+
+#build{padding-block:clamp(48px,6vw,92px);background:linear-gradient(140deg,#082838,#161d39)}
+#build .two{margin-top:36px;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr)}
+#preview{width:100%;display:block;aspect-ratio:900/660}
+#build .demo{min-width:0;overflow:hidden;background:#041727;border-radius:10px;border:1px solid var(--line);box-shadow:0 16px 65px #0003}
+.demo .row{padding:14px 21px;align-items:center}.demo .row span{font-size:13px;color:#b1dbd1}
+#code{border-block:1px solid var(--line);color:#ffdb9b;font:15px/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:15px 21px}
+.demo details{padding:16px 21px;font-size:15px}.demo summary{cursor:pointer}.demo details p{margin:12px 0}
+.proj{border-left:2px solid var(--gold);padding:4px 0 4px 18px;margin:18px 0 27px}.proj p{margin:6px 0 0}
+#build .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#build #msg,#build select{display:block;margin-top:8px;background:#061926;color:#ffefcf;border:1px solid #7ea8ba99;border-radius:6px;font-size:16px;padding:12px;width:100%}
+#build output{color:var(--gold);float:right}
+#build input[type=range]{accent-color:#ffcc91;border:0;display:block;min-height:38px;padding:0;margin:2px 0;width:100%}
+#build .actions{margin:26px 0 17px}#build .detail{font-size:14px}
+@media(max-width:800px){#build .two{grid-template-columns:minmax(0,1fr);gap:20px}.demo{grid-row:1}#code{font-size:14px}#build .proj{margin-top:6px}}
+
+
+.top nav a:first-child{display:inline-block}@media(max-width:349px){.top{gap:5px}.top a.brand{font-size:19px}.top nav{gap:8px}}@media(max-width:370px){.top a.brand svg{display:none}}
+</style></head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="/"><svg width="40" height="34" viewBox="0 0 44 34" aria-hidden="true"><g fill="none" stroke="#f6cb88" stroke-width="1.6" stroke-linecap="round"><path d="M1 24H43M8 29H36M18 33H26M11 24a11 11 0 0122 0M22 2V9M8 7L12 12M36 7L32 12M2 16L8 18M42 16L36 18"/></g></svg>ForgeWorks</a>
+<nav><a href="#build">Code</a><a href="#art">Art</a><a href="#film">Film</a><a href="#groups">Serve</a></nav></div></header>
+<main>
+<section id="moment">
+<img src="https://forgeworks-winter-house.pages.dev/dawn.webp" alt="A glowing lantern and the first light over a winding river" fetchpriority="high" width="1720" height="748" id="dawn" onerror="this.hidden=true">
+<div class="wrap"><div id="words">
+<small id="eyebrow">Day 01 &nbsp; / &nbsp; Light</small>
+<h1 id="opening">God, open my eyes.</h1>
+<p id="prayer">Before I ask for a sign, let me see the person who has been quietly keeping the lights on.</p>
+<div class="actions"><button id="begin" class="gold">Begin one minute</button><select aria-label="Prayer sound" id="listen"><option value="silent">Silence</option><option value="music">Music</option><option value="936">936 Hz</option><option value="999">999 Hz</option></select><button id="reset" class="text" hidden>Reset</button></div>
+<div class="progress"><div id="bar"></div></div>
+<div class="row"><span id="prompt" role="status">One quiet minute, with three guided prompts.</span><time id="left">1:00</time></div><a id="carry" href="#art" hidden>Make a blessing for them →</a>
+</div></div></section>
+<small class="wrap" id="why">What do you need today?</small><nav class="wrap days" aria-label="Choose a day"><a href="#day-1"><small>01</small><strong>Notice the good</strong></a><a href="#day-2"><small>02</small><strong>Listen better</strong></a><a href="#day-3"><small>03</small><strong>Help someone</strong></a><a href="#day-4"><small>04</small><strong>Share what I have</strong></a><a href="#day-5"><small>05</small><strong>Reach out</strong></a><a href="#day-6"><small>06</small><strong>Let go of hurt</strong></a><a href="#day-7"><small>07</small><strong>Start again</strong></a></nav>
+<article id="read" class="wrap">
+<div class="eyeline"><small>Read &nbsp; / &nbsp; <span id="theme">Light</span></small><div class="actions"><a id="paper" href="https://forgeworks-winter-house.pages.dev/prayer-1.jpg" download>Save prayer card ↓</a><button id="copy" class="text">Copy day link ↗</button></div></div>
+<h2>Read and reflect.</h2>
+<p class="intro">Choose a reading or spend time with both. Each question is our own. Follow the links to read each passage in its own tradition.</p>
+<div class="two readings">
+<section><small>Christian reading &nbsp; / &nbsp; Bible</small><h3><a id="bible" target="_blank" rel="noopener noreferrer"></a></h3><p id="bt"></p></section>
+<section><small>Sikh reading &nbsp; / &nbsp; Sri Guru Granth Sahib</small><h3><a id="sikh" target="_blank" rel="noopener noreferrer"></a></h3><p id="st"></p></section>
+</div>
+<aside><div><small>Put it into practice</small><p id="act"></p></div><a class="gold" href="#build">Code a lantern ↓</a></aside>
+<p id="linkStatus" role="status"></p><input hidden id="fallback" aria-label="Day link" readonly>
+</article>
+<section id="build"><div class="wrap">
+<small>ForgeWorks &nbsp; / &nbsp; Light Lab &nbsp; / &nbsp; JavaScript</small>
+<h2>Code a light for someone.</h2>
+<p>Give a person a sky full of lanterns. Change a number, predict what will happen, then try it. The download includes your working animation and its source code.</p>
+<div class="two">
+<div>
+<div class="proj"><small id="lesson"></small><p id="challenge"></p></div>
+<label for="msg">A line for them</label><input id="msg" placeholder="There’s a light on for you." maxlength="72" autocomplete="off">
+<div class="pair"><label>Lanterns <output for="count" id="cnt">7</output><input id="count" type="range" min="1" max="24" value="7"></label>
+<label>Speed <output for="speed" id="spd">1×</output><input id="speed" type="range" min="0" max="3" value="1" step=".25"></label></div>
+<label>Glow<select id="hue"><option value="37">Gold</option><option value="175">Sea glass</option><option value="323">Rose</option></select></label>
+<div class="actions"><button id="project" class="gold">Download my project ↓</button><button id="restore" class="text">Reset settings</button></div>
+<p class="detail">Open the HTML file in a browser to play it, or in a text editor to change it. Your note is included in the file.</p>
+</div>
+<div class="demo"><canvas width="900" height="660" id="preview" role="img" aria-label="Light Lab animated preview"></canvas>
+<div class="row"><button id="toggle">Pause</button><span id="live" role="status">Live preview</span></div><pre id="code"></pre>
+<details><summary>How does the code work?</summary><p>Each lantern starts at a different point in a loop. The count sets how many times the loop runs. Speed scales distance over time. The hue sets the color angle in degrees. Try zero speed and notice what stays visible.</p></details></div>
+</div>
+</div></section>
+<section id="art"><div class="wrap two">
+<div><small>Give freely &nbsp; / &nbsp; The blessing studio</small>
+<h2>Put their name<br>in the stars.</h2>
+<p>Think of one person. Give them a sky of their own. The stars change with each name and every word you write.</p>
+<label for="who">For</label><input id="who" maxlength="36" placeholder="Someone I love" autocomplete="off">
+<label for="note">Your blessing</label><textarea id="note" maxlength="160" rows="3" autocomplete="off"></textarea>
+<div class="actions" id="palette" role="group" aria-label="Choose the light"><button aria-pressed="true">Dawn</button><button aria-pressed="false">Twilight</button><button aria-pressed="false">Ember</button></div>
+<div class="actions"><button id="save" class="gold">Save my card ↓</button><button id="share" hidden>Share card</button><button class="text" id="suggest">Use today’s words</button></div>
+<div class="postcard"><p><b>Send a sealed blessing.</b> Anyone with the gift link can open the name and message on this card. Leave out sensitive details. We don’t send it for you.</p>
+<div class="actions"><button id="previewGift">Preview gift</button><button id="shareLink" hidden>Share link</button><button id="giveLink">Copy gift link</button></div><input id="manual" readonly hidden aria-label="Gift link"></div><div id="artStatus" role="status"></div>
+</div>
+<figure><canvas width="1080" height="1560" id="sky" role="img" aria-label="Your blessing card"></canvas><figcaption>Personal artwork &nbsp; · &nbsp; 1080 × 1560 PNG</figcaption></figure>
+</div></section>
+<section id="film"><div class="wrap two">
+<div><small>A short prayer &nbsp; / &nbsp; 24 seconds</small>
+<h2>A beginner’s heart.</h2>
+<p>God, give me a beginner’s heart.<br>Let me try again when it breaks.<br>And when it works, show me who it could help.</p>
+<div class="actions"><a class="gold" href="https://forgeworks-winter-house.pages.dev/forge-light.mp4" download="ForgeWorks-Make-Light.mp4">Save the film ↓</a><a href="#groups">Gather a few friends ↓</a></div>
+<p class="filmNote">Original music and animation. Lanterns drift over a mountain lake as the sun rises. The full prayer appears on screen. Playback and downloads need a connection.</p></div>
+<video aria-label="A beginner’s heart, an instrumental film with the prayer shown beside it" width="720" height="1280" playsinline controls preload="none" poster="https://forgeworks-winter-house.pages.dev/forge-stars.webp" src="https://forgeworks-winter-house.pages.dev/forge-light.mp4"></video>
+</div></section>
+<section id="groups" class="wrap two">
+<div><small>Serve together &nbsp; / &nbsp; Free guide</small><h2>Who could use<br>a hand this week?</h2>
+<p>Invite a few people to your table. Choose a reading, sit quietly for a minute and offer one thing you can do together. Start by asking what would help.</p>
+<div class="actions"><a class="gold" href="https://forgeworks-winter-house.pages.dev/first-light.pdf" download>Get the group guide ↓</a><a href="mailto:clearlinegroupllc@gmail.com?subject=First%20Light%20%E2%80%94%20host%20a%20service%20day">Plan a gathering ↗</a></div>
+</div>
+<div class="steps"><div><small>01 &nbsp; / &nbsp; Ask first</small><p>Call a community kitchen. Ask about a volunteer shift, their age policy and what they need most.</p></div>
+<div><small>02 &nbsp; / &nbsp; Show up</small><p>Follow the host’s lead. Leave the camera at home. Everyone is welcome, including people who prefer to skip prayer.</p></div>
+<div><small>03 &nbsp; / &nbsp; Come back</small><p>Ask the host what worked and whether a second visit would be useful. Let that answer guide the next gathering.</p></div></div>
+</section>
+<section class="wrap about"><h2>What is God’s frequency?</h2><p>It’s a metaphor we use for listening to God. In the hush before an answer. In a friend’s voice. In the sound of a chair being pulled up for one more person.</p>
+<h3>Listen in your own way.</h3>
+<p>Start in silence or choose our original music. The 936 Hz and 999 Hz options play soft, steady tones generated on your device for the duration of your minute. Choose one sound at a time. Choose Silence to turn it off. The numbers describe sound pitch. Their spiritual meaning is personal.</p>
+<p>For a longer listen, visit <a href="https://www.youtube.com/watch?v=ZGqSYx8i7fE" target="_blank" rel="noreferrer">Mellow Mind Collective’s 936 Hz meditation</a> or <a href="https://www.youtube.com/watch?v=-pu93aq9uP4" target="_blank" rel="noreferrer">Lucid Dreaming Music’s 999 Hz recording</a> on YouTube. These independent recordings open in a new tab.</p>
+<p>The prayers, questions and instrumental music are original work for First Light. The Bible links open the NIV on Bible Gateway. The Sikh links open Sri Guru Granth Sahib by Ang, the traditional page reference, on SearchGurbani. The reflections are invitations to read, independent of both publishers.</p>
+<a href="mailto:clearlinegroupllc@gmail.com?subject=First%20Light%20reading%20feedback">Suggest a correction or offer a reading review ↗</a>
+</section>
+</main>
+<footer><div class="wrap"><span>First Light &nbsp; · &nbsp; APERTURE Learning</span><a href="https://forgeworks-winter-house.pages.dev">Winter House</a><a href="https://forgeworks-winter-house.pages.dev/wardrobe">Faith after dark</a><a href="/">ForgeWorks</a><a href="#moment">Back to prayer ↑</a></div></footer>
+<dialog id="letter" aria-labelledby="giftName">
+<div class="mailbox">
+<button id="dismiss" aria-label="Close gift">×</button>
+<div id="sealed">
+<small id="giftFrom">Someone made a sky for you</small>
+<h2 id="giftName"></h2>
+<button id="unseal" aria-label="Open your blessing">
+<svg viewBox="0 0 420 278" aria-hidden="true"><defs>
+<linearGradient id="paperGlow" x2="0.4" y2="1"><stop stop-color="#fff9e8"/><stop offset="1" stop-color="#e7cca0"/></linearGradient>
+<radialGradient id="wax" cx=".35" cy=".28" r=".72"><stop stop-color="#f1be66"/><stop offset=".68" stop-color="#a15c1a"/><stop offset=".85" stop-color="#f4ce83"/><stop offset="1" stop-color="#7b4013"/></radialGradient>
+</defs><rect width="420" height="278" rx="9" fill="url(#paperGlow)"/><path d="M0 270L210 108 420 270" fill="url(#paperGlow)" stroke="#c2a57e"/>
+<path d="M0 8L193 165Q210 181 227 165L420 8" fill="#a18761" opacity=".56"/>
+<path d="M0 8Q0 0 9 0H411Q420 0 420 8L222 157Q210 166 198 157Z" fill="url(#paperGlow)"/>
+<g transform="translate(210 150)"><circle r="37" cy="4" fill="#986725" opacity=".55"/><circle r="37" fill="url(#wax)"/><circle r="26" fill="none" stroke="#8e5012"/><path d="M0-24L5-5L21 0L5 5L0 24L-5 5L-21 0L-5-5Z" stroke="#ffe09c" fill="#8d4b0f"/></g></svg>
+<span class="gold">Open your blessing</span></button></div>
+<div id="revealed" role="group" aria-labelledby="keepsake" tabindex="-1" hidden>
+<canvas width="1080" height="1560" id="keepsake" role="img"></canvas>
+<div class="actions"><button class="gold" id="keep">Save card ↓</button><button id="returnGift" class="text">Make a blessing</button></div>
+</div>
+<p role="status" id="letterNote"></p>
+</div></dialog>
+<script>const days=[
+{"day":"Light","headline":"God, open my eyes.","prayer":"Before I ask for a sign, let me see the person who has been quietly keeping the lights on.","still":"Picture a face you usually hurry past.","act":"Thank someone whose work you count on. Tell them one small thing that went differently today because they were there.","b":"Matthew 5:14-16","bt":"Jesus speaks of a lamp that lights a whole house. Where might your work point someone toward God?","s":13,"st":"In a vision of creation as worship, the divine light shines through all. Whose light have you overlooked?","wish":"May the good you do in quiet places find its way back to you."},
+{"day":"Humility","headline":"God, slow my answer.","prayer":"I have been rehearsing my side of the story. Give me the grace to hear the end of theirs.","still":"Leave room for a word you did not expect.","act":"Ask someone what you missed. Before you explain your view, say back what you heard and let them correct you.","b":"Philippians 2:3-4","bt":"Paul asks the community to give attention to the interests of others. What would that change at your table?","s":470,"st":"Sweetness and humility are held up as virtues. What would humility sound like in your next sentence?","wish":"May someone make room for your whole story today."},
+{"day":"Service","headline":"God, give me willing hands.","prayer":"Let me be the one still there when the chairs need stacking and everyone has gone home.","still":"Bring to mind a task that falls to the same person.","act":"Offer to take the last shift, wash the dishes or pack up the room. Follow through quietly, with no photo or announcement.","b":"Matthew 6:1-4","bt":"Jesus asks what we seek when we give. Could this act stay between you and God?","s":286,"st":"Seva is offered without expecting a reward. How might you serve when nobody will know your name?","wish":"May the hands that carry so much have a little less to carry tonight."},
+{"day":"Generosity","headline":"God, widen my table.","prayer":"There is enough soup for one more bowl. Help me remember who has been eating alone.","still":"Imagine a place at your table, set for one more.","act":"Invite someone to share a meal. If money is tight, share a useful skill or offer twenty minutes of company instead.","b":"Ephesians 4:28","bt":"Honest work makes sharing possible. What fruit of your work could meet a need?","s":1245,"st":"Earning by one’s own effort and sharing with others belong together. What could you share from this week’s work?","wish":"May there always be a place for you at a table where you can be yourself."},
+{"day":"Love","headline":"God, bring me closer.","prayer":"I have said ‘Let me know’ and walked away. Give me the courage to offer a time and a place.","still":"Think of a moment when someone stopped for you.","act":"Make one specific offer to a neighbor. Try ‘I’m going to the market at four. Can I pick something up for you?’ Leave room for no.","b":"Luke 10:33-37","bt":"In Jesus’ story, a Samaritan stops, tends wounds and arranges care. Where can compassion become a practical offer?","s":1299,"st":"In the company of the holy, the division between stranger and friend falls away. Who is left on the edge of your circle?","wish":"May love arrive in a form you can use, at just the hour you need it."},
+{"day":"Mercy","headline":"God, steady my words.","prayer":"Where hurt has found me, help me keep it from traveling any farther.","still":"Let an angry sentence pass without sending it.","act":"Set down a reply you might regret. Keep any boundary you need. Do one good thing for someone else while the words cool.","b":"Romans 12:21","bt":"Paul calls for goodness in the face of evil. What choice is still yours when someone has acted badly?","s":1381,"st":"Sheikh Farid counsels goodness in response to harm and cautions against carrying anger. What can you release safely?","wish":"May you find a quiet place to put down what was never yours to carry."},
+{"day":"Resilience","headline":"God, stay for the next step.","prayer":"I cannot see the whole road from here. Give me enough light to begin again, and a friend to walk beside me.","still":"Name one small beginning that feels possible.","act":"Tell someone you trust what the next step is. Ask them to sit with you for ten minutes while you take it. Offer them the same.","b":"2 Corinthians 4:8-9","bt":"Paul names real distress alongside endurance. What struggle can you name honestly in prayer?","s":1429,"st":"A cry of exhausted strength gives way to renewed strength and reliance on God. Where might you ask for help?","wish":"May you have light for the next step and a friend for the road ahead."}
+]
+
+
+const $=id=>document.getElementById(id)
+const tabs=Array.from(document.querySelectorAll('.days a'))
+const btn=$('begin'),sound=$('listen'),note=$('note'),sky=$('sky')
+let tone=0
+let i=0, elapsed=0, start=0, ticker, custom=false, music=false, context, master, next=0, chord=0
+const values=[0,2,4,5,7,9,11]
+const harmony=[[0,7,14,16],[5,12,16,21],[-3,4,12,16],[-5,2,11,14],[0,7,16,19]]
+function voice(key,when,volume){
+ const o=context.createOscillator(),g=context.createGain()
+ o.frequency.value=146.832*Math.pow(2,key/12)
+ o.connect(g); g.connect(master)
+ g.gain.setValueAtTime(.0001,when)
+ g.gain.exponentialRampToValueAtTime(volume,when+.4)
+ g.gain.exponentialRampToValueAtTime(.0001,when+6)
+ o.start(when);o.stop(when+6.1)
+}
+function hush(){
+ if(!master)return
+ const old=master
+ old.gain.setTargetAtTime(0,context.currentTime,.07)
+ setTimeout(()=>old.disconnect(),650)
+ if(master.source)master.source.stop(context.currentTime+.55)
+ master=null
+}
+function play(){
+ if((!music&&!tone)||!ticker)return
+ try{
+  if(!context)context=new (window.AudioContext||window.webkitAudioContext)()
+  context.resume().catch(()=>{music=false;tone=0;label();hush()})
+  if(!master){
+   master=context.createGain();master.gain.value=.26;master.connect(context.destination)
+   if(tone){
+    const o=context.createOscillator()
+    o.type='sine';o.frequency.value=tone
+    master.gain.setValueAtTime(0,context.currentTime)
+    master.gain.linearRampToValueAtTime(.027,context.currentTime+.6)
+    master.source=o
+    o.connect(master);o.start()
+   }
+   next=context.currentTime+.04; chord=Math.floor(elapsed/4000)
+  }
+ }catch{music=false;tone=0;label();$('prompt').textContent='Music is unavailable here. The timer continues in silence.'}
+}
+function score(){
+ if(!master||tone||context.currentTime+.12<next)return
+ next=Math.max(context.currentTime+.02,next)
+ const notes=harmony[chord%5]
+ notes.forEach((n,k)=>voice(n+values[i],next+[0,.2,.9,1.65][k],k<2?.32:.22))
+ voice(notes[(chord+i)%3]+12+values[i],next+2.55,.14)
+ next+=4;chord++
+}
+function label(){
+ sound.value=music?'music':tone?String(tone):'silent'
+}
+function intro(){return tone?tone+' Hz selected. Begin your minute to listen.':music?'Music will begin with your minute.':'One quiet minute, with three guided prompts.'}
+sound.onchange=()=>{
+ hush()
+ tone=Number(sound.value)||0
+ music=sound.value==='music'
+ play()
+ if(!ticker&&elapsed===0)$('prompt').textContent=intro()
+}
+let lastCue=-1
+function cue(n){
+ if(n===lastCue)return
+ lastCue=n
+ const d=days[i]
+ $('moment').classList.toggle('waiting',n>0)
+ $('moment').classList.toggle('running',n>=0&&n<3)
+ $('carry').hidden=n!==3
+ $('eyebrow').textContent='0'+(i+1)+'   /   '+d.day+(n<0?'':'   ·   '+['Pray','Listen','Serve','Take it with you'][n])
+ $('opening').textContent=n<1?d.headline:n===1?d.still:n===2?'What could you do today?':'One small act.'
+ $('prayer').textContent=n<1?d.prayer:n===1?'Hold this thought quietly. You have time.':d.act
+}
+function stop(){
+ clearInterval(ticker);ticker=0;hush()
+}
+function restart(){
+ stop();elapsed=0;cue(-1);btn.textContent='Begin one minute';$('reset').hidden=true
+ $('bar').style.width='0';$('left').textContent='1:00'
+ $('prompt').textContent=intro()
+}
+function update(){
+ elapsed=Math.min(60000,Math.max(0,performance.now()-start))
+ const s=Math.ceil(60-elapsed/1000)
+ $('left').textContent=s===60?'1:00':'0:'+String(s).padStart(2,'0')
+ $('bar').style.width=(elapsed/600)+'%'
+ const step=elapsed<18000?0:elapsed<42000?1:elapsed<60000?2:3
+ cue(step)
+ const phrase=['Read these words slowly.','Leave room for silence.','Choose a time to follow through.','Your minute is complete.'][step]
+ if($('prompt').textContent!==phrase)$('prompt').textContent=phrase
+ if(!s){stop();btn.textContent='Pray again';$('reset').hidden=true}
+ else score()
+}
+btn.onclick=()=>{
+ if(ticker){update();if(ticker){stop();btn.textContent='Resume';$('prompt').textContent='Paused. Take your time.'}return}
+ if(elapsed===60000)restart()
+ start=performance.now()-elapsed
+ $('reset').hidden=false;btn.textContent='Pause';ticker=setInterval(update,125)
+ play();update()
+}
+$('reset').onclick=restart
+function choose(idx){
+ i=idx;restart();const d=days[i]
+ tabs.forEach((t,j)=>j===i?t.setAttribute('aria-current','step'):t.removeAttribute('aria-current'))
+ $('eyebrow').textContent='Day 0'+(i+1)+'   /   '+d.day
+ $('paper').href='https://forgeworks-winter-house.pages.dev/prayer-'+(i+1)+'.jpg';$('paper').download='First-Light-'+d.day+'.jpg';$('theme').textContent=d.day;$('opening').textContent=d.headline
+ for(const field of ['prayer','bt','st','act'])$(field).textContent=d[field]
+ $('bible').textContent=d.b.replace('-','–')+' ↗';$('bible').href='https://www.biblegateway.com/passage/?search='+encodeURIComponent(d.b)+'&version=NIV'
+ $('sikh').textContent='Ang '+d.s+' ↗';$('sikh').href='https://www.searchgurbani.com/guru-granth-sahib/ang/'+d.s
+ $('linkStatus').textContent='';$('fallback').hidden=true
+ if(!custom)note.value=d.wish
+ if(window.labReady)lesson()
+ paint()
+}
+function follow(){
+ let match=location.hash.match(/^#day-([1-7])$/)
+ if(match){choose(Number(match[1])-1);$('moment').scrollIntoView()}
+ else if(!location.hash)choose(0)
+}
+addEventListener('hashchange',follow)
+tabs.forEach((el,n)=>el.onclick=e=>{
+ e.preventDefault()
+ if(location.hash!==el.hash)history.pushState(null,'',el.hash)
+ choose(n);$('moment').scrollIntoView()
+})
+$('copy').onclick=async()=>{
+ const link=location.origin+location.pathname+'#day-'+(i+1)
+ try{await navigator.clipboard.writeText(link);$('linkStatus').textContent='Day link copied.';$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy day link ↗',2000)}
+ catch{$('fallback').hidden=false;$('fallback').value=link;$('fallback').select()}
+}
+let palette=0
+const colors=[['#041325','#214863','#e6a161','#ffe4b3'],['#070b2c','#633b75','#ffafa5','#ffdddc'],['#230b16','#813425','#ed9d47','#ffe3ae']]
+function drawCard(sky,name,words,palette){
+const g=sky.getContext('2d')
+function wrapped(value,y,height,maxSize,maxRows,italic=false){
+ let rows=[],size=maxSize
+ for(;size>=24;size-=2){
+  g.font=(italic?'italic ':'')+size+'px Georgia,serif'
+  rows=[];let line=''
+  for(let part of value.split(/\s+/)){
+   const attempt=line?line+' '+part:part
+   if(g.measureText(attempt).width<=880)line=attempt
+   else{
+    if(line)rows.push(line)
+    line=''
+    for(let letter of part){if(g.measureText(line+letter).width>880){rows.push(line);line=''}line+=letter}
+   }
+  }
+  if(line)rows.push(line)
+  if(rows.length<=maxRows&&rows.length*size*1.22<=height)break
+ }
+ rows.forEach((line,n)=>g.fillText(line,540,y+(n-(rows.length-1)/2)*size*1.22,884))
+}
+
+ const [deep,mid,glow,star]=colors[palette]
+ let seed=2166136261
+ for(let ch of name+words)seed=Math.imul(seed^ch.codePointAt(0),16777619)
+ function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+ function disk(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()}
+ const skyFill=g.createLinearGradient(0,0,0,1340)
+ skyFill.addColorStop(0,deep);skyFill.addColorStop(.64,mid);skyFill.addColorStop(.95,glow)
+ g.fillStyle=skyFill;g.fillRect(0,0,1080,1560)
+ for(let m=0;m<650;m++){
+  const x=rand()*1080,y=rand()*1120
+  if(y>475&&y<1010&&x>64&&x<1016)continue
+  g.globalAlpha=.32+rand()*.55;disk(x,y,.7+rand()*1.9,star)
+ }
+ g.globalAlpha=1
+ const x0=390+rand()*310
+ const flare=g.createRadialGradient(x0,1195,0,x0,1195,400)
+ flare.addColorStop(0,'#fffad3bf');flare.addColorStop(1,'#fffad300')
+ disk(x0,1195,400,flare);disk(x0,1195,74,'#fff2c7')
+ for(let layer=0;layer<6;layer++){
+  g.beginPath();g.moveTo(-1,1560)
+  const a=rand()*7,b=rand()*5
+  for(let x=-1;x<=1081;x+=2){
+   g.lineTo(x,1245+layer*44-72*Math.abs(x-x0)/530+Math.sin(x/106+a)*34+Math.cos(x/43+b)*9+rand()*5)
+  }
+  g.lineTo(1081,1560);g.closePath();g.fillStyle=layer===5?deep:deep+'78';g.fill()
+ }
+ let stars=Array.from({length:7},(_,n)=>[174+119*n+rand()*47,175+rand()*215])
+ g.strokeStyle=star+'99';g.lineWidth=2;g.beginPath()
+ stars.forEach(([x,y])=>g.lineTo(x,y));g.stroke()
+ stars.forEach(([x,y],n)=>{
+  const halo=g.createRadialGradient(x,y,0,x,y,49);halo.addColorStop(0,star+'9a');halo.addColorStop(1,star+'00')
+  disk(x,y,49,halo)
+  const r=n===3?30:12+rand()*11
+  g.fillStyle=star;g.beginPath()
+  for(let z=0;z<8;z++){const l=z%2===0?r:4;g.lineTo(x+l*Math.cos(z*Math.PI/4),y+1.25*l*Math.sin(z*Math.PI/4))}
+  g.closePath();g.fill()
+ })
+ g.strokeStyle=star+'7d';g.lineWidth=2;g.strokeRect(35,35,1010,1490)
+ g.fillStyle=star;g.textAlign='center';g.textBaseline='middle'
+ g.font='28px Georgia';g.fillText('F  O  R',540,475)
+ wrapped(name,606,182,86,2,true)
+ g.fillStyle='#fffbea';g.shadowColor=deep;g.shadowBlur=10
+ wrapped(words,885,317,55,6)
+ g.shadowBlur=0;g.fillStyle=star;g.font='23px Georgia';g.fillText('F I R S T    L I G H T',540,1466)
+ sky.setAttribute('aria-label','For '+name+'. '+words)
+}
+function paint(){
+ drawCard(sky,...detailsForGift())
+ $('manual').hidden=true;$('manual').value=''
+ $('artStatus').textContent=''
+}
+note.oninput=()=>{custom=note.value.trim()!=='';paint()}
+$('who').oninput=paint
+$('suggest').onclick=()=>{note.value=days[i].wish;custom=false;paint()}
+const picks=Array.from(document.querySelectorAll('#palette button'))
+picks.forEach((p,n)=>p.onclick=()=>{palette=n;picks.forEach((x,j)=>x.setAttribute('aria-pressed',String(n===j)));paint()})
+function exportCard(share,target=sky){
+ target.toBlob(async file=>{
+  if(!file){$('artStatus').textContent='Please try again.';return}
+  const filename='first-light.png'
+  if(share){
+   try{await navigator.share({files:[new File([file],filename,{type:'image/png'})]});return}
+   catch(e){if(e.name!=='AbortError')$('artStatus').textContent='Save the card, then share it from your photos or files.';return}
+  }
+  let a=document.createElement('a');a.download=filename;a.href=URL.createObjectURL(file);a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  $(target===sky?'artStatus':'letterNote').textContent='Your PNG is ready. Check your downloads.'
+ },'image/png')
+}
+$('save').onclick=()=>exportCard(false)
+if(navigator.canShare?.({files:[new File(['x'],'test.png',{type:'image/png'})]}))$('share').hidden=false
+$('share').onclick=()=>exportCard(true)
+choose(0);if(location.hash)follow()
+window.addEventListener('pagehide',restart)
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/service-worker.js').catch(()=>{})
+
+
+const film=document.querySelector('video')
+film.onplay=()=>{if(ticker)btn.click()}
+btn.addEventListener('click',()=>{if(ticker)film.pause()})
+
+const box=$('letter'),kept=$('keepsake')
+let liveGift=false
+function detailsForGift(){
+ return [$('who').value.trim()||'Someone I love',note.value.trim()||days[i].wish,palette]
+}
+function revealGift(parts,remote){
+ if(ticker)btn.click()
+ film.pause()
+ liveGift=remote
+ $('sealed').hidden=false;$('revealed').hidden=true
+ $('giftName').textContent='For '+parts[0]
+ $('giftFrom').textContent=remote?'Someone made a sky for you':'What they’ll see'
+ $('unseal').hidden=false
+ $('returnGift').textContent=remote?'Make a blessing':'Back to editing'
+ $('letterNote').textContent=''
+ drawCard(kept,...parts)
+ if(!box.open)box.showModal()
+ $('unseal').focus()
+}
+$('unseal').onclick=()=>{
+ $('sealed').hidden=true;$('revealed').hidden=false
+ $('revealed').focus({preventScroll:true});box.scrollTop=0
+}
+$('dismiss').onclick=()=>box.close()
+$('keep').onclick=()=>exportCard(false,kept)
+$('returnGift').onclick=()=>{
+ box.close()
+ location.hash='art';$('art').scrollIntoView();$('who').focus({preventScroll:true})
+}
+box.onclose=()=>{
+ if(liveGift&&location.hash.startsWith('#gift='))history.replaceState(null,'',location.pathname+location.search)
+ liveGift=false
+}
+$('previewGift').onclick=()=>revealGift(detailsForGift(),false)
+function giftURL(){
+ const text=new TextEncoder().encode(JSON.stringify(detailsForGift()))
+ const code=btoa(String.fromCharCode(...text)).replaceAll('/','_').replaceAll('+','-').replace(/=+$/,'')
+ return (location.protocol==='file:'?'https://forgeworks-learning-live.pages.dev/pray':location.origin+location.pathname)+'#gift='+code
+}
+if(navigator.share)$('shareLink').hidden=false
+$('shareLink').onclick=async()=>{
+ try{
+  await navigator.share({title:'A blessing for you',text:'I made this sky for you. Open the envelope.',url:giftURL()})
+ }catch(e){if(e.name!=='AbortError')$('artStatus').textContent='Use Copy gift link and paste it into a message.'}
+}
+$('giveLink').onclick=async()=>{
+ const url=giftURL(),field=$('manual')
+ try{await navigator.clipboard.writeText(url);field.hidden=true;$('artStatus').textContent='Gift link copied. Paste it into a message for them.'}
+ catch{field.hidden=false;field.value=url;field.select();$('artStatus').textContent='Copy the selected gift link.'}
+}
+function loadGift(){
+ if(!location.hash.startsWith('#gift=')){if(box.open)box.close();return}
+ try{
+  const value=location.hash.slice(6)
+  if(value.length>1300||!/^[A-Za-z0-9_-]+$/.test(value))throw Error()
+  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(value.replaceAll('_','/').replaceAll('-','+')),x=>x.charCodeAt(0))))
+  if(!Array.isArray(data)||data.length!==3||![0,1].every(j=>typeof data[j]==='string'&&data[j].trim()&&data[j].length<=[36,160][j])||![0,1,2].includes(data[2]))throw Error()
+  revealGift(data,true)
+ }catch{
+  liveGift=true;$('revealed').hidden=true;$('sealed').hidden=false;$('unseal').hidden=true
+  $('giftFrom').textContent='First Light'
+  $('giftName').textContent='This link is incomplete.'
+  $('letterNote').textContent='Ask the sender to copy the full link again.'
+  if(!box.open)box.showModal()
+ }
+}
+addEventListener('hashchange',loadGift)
+loadGift()
+
+
+
+const projects=[
+ ['Counting lights','Start with one light per person in your home. Add one more for someone you could welcome. Which part of the code changed?'],
+ ['Listening to feedback','Let someone choose the color. Ask which version is easier to see. Change the hue and show them what you changed.'],
+ ['An accessible pause','Try speed zero. Does the message stay readable when nothing moves? Ask someone who prefers still pictures to test it.'],
+ ['A loop that shares','Start with four lights. Predict the count if each one gave its light to two others. Change the loop to show your answer.'],
+ ['A personal message','Write a line for a friend. Test a short message, then a long one. Check that both fit before giving the file away.'],
+ ['Editing gently','Replace a sharp sentence with the words you wish you had heard. Test two colors. Which one helps the message feel calm?'],
+ ['A second try','Set speed to zero and change the count. Why are the lights still? Fix the movement without removing a single light.']
+]
+function lesson(){
+ const [name,problem]=projects[i]
+ $('lesson').textContent='0'+(i+1)+' / '+name
+ $('challenge').textContent=problem
+}
+function lightLab(canvas,button){
+ const ctx=canvas.getContext('2d')
+ let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let time=0,last=0,frame=0,settings,visible=true
+ function draw(ms){
+  frame=0
+  if(!paused&&last)time+=Math.min(64,ms-last)*settings.speed
+  last=ms
+  const {count,hue,message}=settings
+  const bg=ctx.createRadialGradient(435,738,50,435,740,720)
+  bg.addColorStop(0,'#804c44');bg.addColorStop(.53,'#172e49');bg.addColorStop(1,'#030e1c')
+  ctx.fillStyle=bg;ctx.fillRect(0,0,900,660)
+  function circle(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill()}
+  for(let n=0;n<176;n++)circle(n*389.2%900,(n*n*19.12)%616,.67+n%3*.36,'#ffe8bf99')
+  for(let j=0;j<3;j++){
+   ctx.beginPath();ctx.moveTo(0,660)
+   for(let x=0;x<921;x+=8)ctx.lineTo(x,545+46*j+48*Math.sin(x/188+j*.9)+18*Math.sin(x/50+j*6)+Math.sin(x)*4)
+   ctx.lineTo(920,660);ctx.closePath();ctx.fillStyle=['#17243d','#0d1d31','#041220'][j];ctx.fill()
+  }
+  // Every trip around this loop paints one lantern.
+  for(let n=0;n<count;n++){
+   const x=62+((n*483+360)%765)+24*Math.sin(time*.00072+n)
+   const y=670-(time*.041+n*311+150)%775
+   const r=12+(n*13%12)
+   const halo=ctx.createRadialGradient(x,y,0,x,y,r*3.5)
+   halo.addColorStop(0,'hsla('+hue+',100%,70%,.78)')
+   halo.addColorStop(1,'hsla('+hue+',100%,60%,0)')
+   circle(x,y,r*3.5,halo)
+   ctx.save();ctx.translate(x,y);ctx.rotate(.085*Math.sin(time*.001+n))
+   ctx.fillStyle='hsl('+hue+',90%,68%)'
+   ctx.fillRect(-r,-r*1.25,2*r,2.5*r)
+   ctx.fillStyle='#fffae9';ctx.fillRect(-r*.11,-r*1.12,r*.22,r*2.12)
+   ctx.fillStyle='#583318';ctx.fillRect(-r,r*1.08,2*r,r*.2)
+   circle(0,r*.62,r*.44,'#fffbd6')
+   ctx.restore()
+  }
+  const shade=ctx.createLinearGradient(0,154,0,484)
+  shade.addColorStop(0,'#06152600');shade.addColorStop(.5,'#031320ef');shade.addColorStop(1,'#05142400')
+  ctx.fillStyle=shade;ctx.fillRect(0,154,900,330)
+  ctx.textAlign='center';ctx.textBaseline='middle'
+  ctx.font='italic 52px Georgia,serif';ctx.fillStyle='#fff5db'
+  const rows=[];let line=''
+  for(let word of message.split(/\s+/)){
+   if(line&&ctx.measureText(line+' '+word).width>770){rows.push(line);line=''}
+   line+=(line?' ':'')+word
+  }
+  rows.push(line)
+  rows.forEach((r,n)=>ctx.fillText(r,450,325+(n-(rows.length-1)/2)*60,780))
+  if(visible&&!paused&&settings.speed>0)frame=requestAnimationFrame(draw)
+ }
+ function render(){
+  cancelAnimationFrame(frame);last=0
+  button.textContent=paused?'Play':'Pause'
+  if(settings.speed===0){button.textContent='Still';button.disabled=true}
+  else button.disabled=false
+  draw(performance.now())
+ }
+ button.onclick=()=>{paused=!paused;render()}
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting
+  if(settings)render()
+ }).observe(canvas)
+ return function change(newSettings){settings=newSettings;render()}
+}
+const updateSky=lightLab($('preview'),$('toggle'))
+function settings(){
+ return {count:Number($('count').value),speed:Number($('speed').value),hue:Number($('hue').value),message:$('msg').value.trim()||'There’s a light on for you.'}
+}
+function render(){
+ const obj=settings()
+ $('cnt').textContent=obj.count;$('spd').textContent=obj.speed+'×'
+ $('code').textContent='const count = '+obj.count+';\nconst speed = '+obj.speed+';\nconst hue = '+obj.hue+';\nfor (let n = 0; n < count; n++) {\n  // Draw one lantern\n}'
+ $('preview').setAttribute('aria-label',obj.count+' lanterns. '+obj.message)
+ $('live').textContent='Live preview'
+ updateSky(obj)
+}
+for(const id of ['count','speed','hue','msg'])$(id).oninput=render
+$('restore').onclick=()=>{$('count').value=7;$('hue').value=37;$('speed').value=1;$('msg').value='';render()}
+$('project').onclick=()=>{
+ const config=JSON.stringify(settings(),null,2).replaceAll('<','\\u003c')
+ const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My lanterns</title><style>body{margin:0;color:#ffedc3;background:#021422;display:grid;min-height:100svh;place-content:center;justify-items:center;gap:20px;font:16px system-ui}canvas{width:min(94vw,860px);height:auto;border-radius:14px}button{color:#052032;background:#ffdd98;padding:14px 30px;font:inherit;border:0;border-radius:30px}p{margin:0}</style><canvas width="900" height="660" id="lights" role="img"></canvas><button id="switch">Pause</button><p>Made with ForgeWorks · First Light</p><script>\n// Edit these four settings and reopen this file in a browser.\nconst myLights = '+config+';\n\n'+lightLab.toString()+'\nconst sheet=document.getElementById("lights");\nsheet.setAttribute("aria-label",myLights.message);\nlightLab(sheet,document.getElementById("switch"))(myLights);\n<\/script></html>'
+ const a=document.createElement('a');a.download='my-lanterns.html';a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+ $('live').textContent='Project ready'
+}
+render();lesson()
+
+
+window.labReady=true
+const cdn='https://forgeworks-winter-house.pages.dev'
+for(const link of document.querySelectorAll('a[download]')){
+ link.addEventListener('click',async event=>{
+  if(link.origin!==cdn)return
+  event.preventDefault()
+  if(link.hasAttribute('aria-busy'))return
+  const url=link.href,name=link.download||url.split('/').pop()
+  const previous=link.textContent
+  link.textContent='Preparing…';link.setAttribute('aria-busy','true')
+  try{
+   const response=await fetch(url,{credentials:'omit'})
+   if(!response.ok)throw Error('File unavailable')
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(await response.blob());a.download=name;a.click()
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }catch{if(navigator.onLine)location.assign(url);else{link.textContent='Reconnect to download';setTimeout(()=>link.textContent=previous,3200)}}
+  finally{if(link.textContent==='Preparing…')link.textContent=previous;link.removeAttribute('aria-busy')}
+ })
+}
+</script></body></html>
