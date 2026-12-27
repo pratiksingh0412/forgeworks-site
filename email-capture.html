@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111529">
+<title>Free Rover Route Demo + Camp Interest | ForgeWorks</title>
+<meta name="description" content="Try the free 3-minute Rover Route coding demo in your browser and send an email-first camp interest request to ForgeWorks.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111529;color:#fffaef;font:17px/1.56 system-ui,-apple-system,sans-serif}
+header,main,footer{width:min(1060px,91%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid #ffffff30}
+header strong{font-size:23px;letter-spacing:-.055em}
+header small{display:block;font:500 12px system-ui;letter-spacing:0;color:#c8cfe1}
+a{color:#b0ead8;text-underline-offset:4px}
+header a{text-decoration:none;color:inherit}
+.nav{display:flex;gap:16px;flex-wrap:wrap}
+.nav a:last-child{color:#ffc495;font-weight:700}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.05em}
+h1{font-size:clamp(40px,5.8vw,72px);max-width:14ch;margin:10px 0 18px}
+h1 span,.accent{color:#ffad72}
+h2{font-size:clamp(28px,3.8vw,44px)}
+h3{font-size:22px}
+p{color:#d2d9ea;max-width:66ch;margin:11px 0 16px}
+.eyebrow{font:700 13px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em;color:#ffbe8c}
+.hero{padding:clamp(40px,7vw,82px) 0 34px;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:end}
+.note,.panel{background:#202842;border-radius:16px}
+.note{padding:22px;border-left:3px solid #91d4bd}
+.note b{color:#c7f2dc}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.cta,button{font:inherit;cursor:pointer;border-radius:9px;font-weight:700;padding:11px 16px;border:1px solid #8e97b2;background:#202842;color:#fffaef;text-decoration:none;display:inline-block;line-height:1.3}
+.cta.primary,button.primary{background:#ffbd89;border-color:#ffbd89;color:#281a2c}
+.cta.primary:hover,button.primary:hover{background:#ffd0aa;border-color:#ffd0aa}
+.cta.alt,button.alt{background:transparent;color:#fffaef;border-color:#8e97b2}
+button:hover,.cta.alt:hover{border-color:#ffbd89}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #4bb2e6;outline-offset:3px}
+.section{padding:34px 0}
+.demo-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px;align-items:start}
+.panel{padding:24px}
+.level-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.level-tabs button[aria-pressed="true"]{background:#ffbd89;color:#281a2c;border-color:#ffbd89}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:340px;margin:0 auto}
+.cell{aspect-ratio:1;border-radius:10px;background:#141a31;border:1px solid #ffffff20;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;position:relative;user-select:none}
+.cell.rock{background:#2a314c;border-color:#ffffff18}
+.cell.goal{background:#183a38;border-color:#91d4bd}
+.cell.rover{background:#ffbd89;color:#1b1525;border-color:#ffbd89}
+.cell.trail{background:#223052;border-color:#74a9d880}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:14px;color:#c8cfe1}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.pad button{padding:10px 8px;font-size:15px}
+.queue{min-height:48px;background:#111728;border:1px solid #ffffff24;border-radius:10px;padding:10px 12px;font:600 15px/1.5 ui-monospace,monospace;color:#b7fadf;word-break:break-word}
+.status{margin-top:14px;padding:12px 14px;border-left:3px solid #ffbd89;background:#161d34;border-radius:0 10px 10px 0;color:#fff1db;font-size:15px}
+.status.ok{border-left-color:#91d4bd;color:#d6f7e8}
+.handoff{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin-top:20px;align-items:start}
+.form-card{background:#202842;border-radius:17px;padding:clamp(22px,3.5vw,32px)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:650;font-size:15px;margin-bottom:6px;color:#fffaef}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:9px;border:1px solid #758198;background:#141a31;color:#fffaef}
+.field textarea{resize:vertical;min-height:76px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.draft{margin-top:16px;padding:14px;background:#111728;border:1px solid #91d4bd66;border-radius:10px;font-size:14px;color:#d2d9ea}
+.draft pre{margin:8px 0 0;white-space:pre-wrap;font:500 13px/1.5 ui-monospace,monospace;color:#b7fadf}
+.schedule{padding:26px;background:#fff8ec;color:#1a2941;border-radius:17px}
+.schedule h3{color:#1a2941;margin:8px 0 10px}
+.schedule p,.schedule li{color:#34435c}
+.schedule a{color:#165950;font-weight:700}
+.schedule .eyebrow{color:#165950}
+ol{padding-left:20px;margin:12px 0}
+li{margin:9px 0}
+.small-note{font-size:14px;color:#c8cfe1;margin-top:12px}
+footer{padding:35px 0 58px;border-top:1px solid #ffffff30;font-size:15px}
+@media(max-width:780px){.hero,.demo-wrap,.handoff,.row-2{grid-template-columns:1fr}.pad{grid-template-columns:repeat(2,1fr)}header strong{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="/index.html"><strong>ForgeWorks<small>by APERTURE Learning</small></strong></a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="/index.html">Home</a>
+    <a href="/camps.html">Camps</a>
+    <a href="/coaching.html">Free labs</a>
+    <a href="/kits.html">Build kit</a>
+    <a href="#camp-interest">Camp interest</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Free 3-minute demo · Ages 7–17</div>
+      <h1>Try Rover Route.<br><span>Hold a camp seat.</span></h1>
+      <p>Guide a virtual rover around rocks using simple direction commands right here in your browser. If your learner enjoys the challenge, send a quick camp interest email to confirm a winter-break or January seat.</p>
+      <div class="actions">
+        <a class="cta primary" href="#rover-demo">Start Rover Route ↓</a>
+        <a class="cta alt" href="#camp-interest">Email camp interest ↓</a>
+      </div>
+    </div>
+    <aside class="note">
+      <b>Seats are limited to 6 per camp.</b>
+      <p style="margin-bottom:0">Winter-break camp enrollment closes Dec 31. Send your interest to <a href="mailto:clearlinegroupllc@gmail.com?subject=ForgeWorks%20camp%20interest">clearlinegroupllc@gmail.com</a> first—no payment until we confirm age fit, schedule, and an open seat.</p>
+    </aside>
+  </section>
+
+  <section class="section" id="rover-demo" aria-labelledby="demo-heading">
+    <div class="eyebrow">Free browser demo · No account needed</div>
+    <h2 id="demo-heading">Steer the rover to the beacon.</h2>
+    <p>Build a sequence of moves before pressing Run. Predict whether the rover will clear every rock on the first try—the same Predict → Run → Fix loop used in ForgeWorks camps.</p>
+    <div class="demo-wrap">
+      <div class="panel">
+        <div class="level-tabs" role="group" aria-label="Choose a Rover Route level">
+          <button type="button" id="lvl0" aria-pressed="true">Level 1 · Warm-up</button>
+          <button type="button" id="lvl1" aria-pressed="false">Level 2 · Rock field</button>
+        </div>
+        <div class="grid" id="board" role="img" aria-label="5 by 5 Rover Route grid"></div>
+        <div class="legend">
+          <span>🤖 Rover</span>
+          <span>🪨 Rock</span>
+          <span>★ Beacon</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">Command queue</div>
+        <h3>Plan your path</h3>
+        <p style="font-size:15px">Add steps in order, then run your program. If the rover hits a rock, change one step and test again.</p>
+        <div class="pad" role="group" aria-label="Add rover direction">
+          <button type="button" data-dir="U">↑ Up</button>
+          <button type="button" data-dir="R">→ Right</button>
+          <button type="button" data-dir="D">↓ Down</button>
+          <button type="button" data-dir="L">← Left</button>
+        </div>
+        <div class="queue" id="queue" aria-live="polite">No commands yet. Pick directions above.</div>
+        <div class="actions">
+          <button type="button" class="primary" id="run-btn">Run route →</button>
+          <button type="button" class="alt" id="undo-btn">Undo</button>
+          <button type="button" class="alt" id="reset-btn">Reset</button>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite">Goal: reach the ★ beacon without hitting a rock or leaving the grid.</div>
+        <p class="small-note">Want more free puzzles? Try all six topics in our <a href="/coaching.html">free coding studio</a> or explore <a href="/index.html#demos">more browser demos</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="camp-interest" aria-labelledby="interest-heading">
+    <div class="eyebrow">Email-first camp handoff</div>
+    <h2 id="interest-heading">Check camp availability by email.</h2>
+    <p>Fill out the quick details below to open a pre-addressed email to <a href="mailto:clearlinegroupllc@gmail.com?subject=ForgeWorks%20camp%20interest">clearlinegroupllc@gmail.com</a>—or copy the formatted text into your preferred inbox.</p>
+    <div class="handoff">
+      <form class="form-card" id="interest-form">
+        <div class="row-2">
+          <div class="field">
+            <label for="parent-name">Parent or guardian name</label>
+            <input id="parent-name" name="parentName" type="text" placeholder="First name" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label for="learner-age">Learner age (7–17)</label>
+            <input id="learner-age" name="learnerAge" type="number" min="7" max="17" placeholder="e.g. 10" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="program">Preferred program</label>
+          <select id="program" name="program">
+            <option value="Scratch Game Studio ($149 · 5 sessions)">Scratch Game Studio ($149 · 5 sessions)</option>
+            <option value="Python for Builders ($179 · 5 sessions)">Python for Builders ($179 · 5 sessions)</option>
+            <option value="January Saturday Series ($99 · 4 Saturdays)">January Saturday Series ($99 · 4 Saturdays)</option>
+            <option value="Not sure yet — help us choose">Not sure yet — help us choose</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="schedule">Time zone &amp; two possible times</label>
+          <input id="schedule" name="schedule" type="text" placeholder="e.g. Pacific · weekday afternoons or Sat morning" required>
+        </div>
+        <div class="field">
+          <label for="goal">What would your learner like to build? (optional)</label>
+          <textarea id="goal" name="goal" placeholder="A maze game, a Python quiz tool, or first time coding."></textarea>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary">Open email to clearlinegroupllc@gmail.com →</button>
+          <button type="button" class="alt" id="copy-btn">Copy email text</button>
+        </div>
+        <div class="draft" id="draft-box" hidden aria-live="polite">
+          <strong id="draft-msg">Ready to send to <a href="mailto:clearlinegroupllc@gmail.com" id="direct-mailto">clearlinegroupllc@gmail.com</a>:</strong>
+          <pre id="draft-text"></pre>
+        </div>
+        <p class="small-note">Do not include payment card details, student records, or other sensitive information in email.</p>
+      </form>
+      <aside class="schedule">
+        <div class="eyebrow">How enrollment works</div>
+        <h3>Email first, then pay.</h3>
+        <ol>
+          <li>Send your camp interest note to <a href="mailto:clearlinegroupllc@gmail.com?subject=ForgeWorks%20camp%20interest">clearlinegroupllc@gmail.com</a>.</li>
+          <li>We reply with age fit, schedule options, and open seat confirmation (max 6 per camp).</li>
+          <li>Receive the matching Stripe payment link after availability is confirmed.</li>
+          <li>Get your session link and a short prep note before Day 1.</li>
+        </ol>
+        <p>Prefer to compare all programs first? <a href="/camps.html">Read full camp details →</a></p>
+        <p style="margin-bottom:0">Looking for one-to-one sessions instead? <a href="/index.html#store">See private coaching →</a></p>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer>ForgeWorks by APERTURE Learning · Pleasanton, CA · Online nationwide · <a href="/camps.html">Camps</a> · <a href="/coaching.html">Free labs</a> · <a href="/kits.html">Persistent Build Kit</a> · <a href="/index.html">Home</a></footer>
+<script>
+(() => {
+  const levels = [
+    { start:[4,0], goal:[0,4], rocks:[[3,0],[2,2],[1,2],[3,3]] },
+    { start:[4,0], goal:[0,4], rocks:[[3,0],[3,1],[3,2],[1,2],[1,3],[1,4]] }
+  ];
+  const arrows = { U:'↑', R:'→', D:'↓', L:'←' };
+  const deltas = { U:[-1,0], R:[0,1], D:[1,0], L:[0,-1] };
+  let levelIdx = 0;
+  let cmds = [];
+  let rover = [...levels[0].start];
+  let trail = [];
+  let running = false;
+
+  const board = document.getElementById('board');
+  const queueEl = document.getElementById('queue');
+  const statusEl = document.getElementById('status');
+  const lvlBtns = [document.getElementById('lvl0'), document.getElementById('lvl1')];
+
+  function isRock(r, c) {
+    return levels[levelIdx].rocks.some(([rr, cc]) => rr === r && cc === c);
+  }
+
+  function render() {
+    const lv = levels[levelIdx];
+    board.innerHTML = '';
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 5; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        const onRover = rover[0] === r && rover[1] === c;
+        const onGoal = lv.goal[0] === r && lv.goal[1] === c;
+        if (isRock(r, c)) {
+          cell.classList.add('rock');
+          cell.textContent = '🪨';
+        } else if (onRover) {
+          cell.classList.add('rover');
+          cell.textContent = '🤖';
+        } else if (onGoal) {
+          cell.classList.add('goal');
+          cell.textContent = '★';
+        } else if (trail.some(([tr, tc]) => tr === r && tc === c)) {
+          cell.classList.add('trail');
+          cell.textContent = '·';
+        }
+        board.appendChild(cell);
+      }
+    }
+    queueEl.textContent = cmds.length ? cmds.map((d, i) => (i + 1) + '.' + arrows[d]).join('  ') : 'No commands yet. Pick directions above.';
+  }
+
+  function setStatus(msg, ok) {
+    statusEl.textContent = msg;
+    statusEl.className = ok ? 'status ok' : 'status';
+  }
+
+  function reset(keepCmds) {
+    running = false;
+    rover = [...levels[levelIdx].start];
+    trail = [];
+    if (!keepCmds) cmds = [];
+    setStatus('Goal: reach the ★ beacon without hitting a rock or leaving the grid.', false);
+    render();
+  }
+
+  function selectLevel(idx) {
+    levelIdx = idx;
+    lvlBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+    reset(false);
+  }
+
+  lvlBtns.forEach((b, i) => b.addEventListener('click', () => selectLevel(i)));
+  document.querySelectorAll('[data-dir]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (running) return;
+      if (cmds.length >= 20) {
+        setStatus('Limit is 20 moves. Press Run route or Undo a step.', false);
+        return;
+      }
+      cmds.push(btn.dataset.dir);
+      render();
+    });
+  });
+
+  document.getElementById('undo-btn').addEventListener('click', () => {
+    if (running) return;
+    cmds.pop();
+    reset(true);
+  });
+
+  document.getElementById('reset-btn').addEventListener('click', () => reset(false));
+
+  document.getElementById('run-btn').addEventListener('click', () => {
+    if (running) return;
+    if (!cmds.length) {
+      setStatus('Add at least one direction before running the rover.', false);
+      return;
+    }
+    reset(true);
+    running = true;
+    const lv = levels[levelIdx];
+    let step = 0;
+
+    function tick() {
+      if (!running) return;
+      if (step >= cmds.length) {
+        running = false;
+        setStatus('Stopped at row ' + (rover[0] + 1) + ', col ' + (rover[1] + 1) + '. Add a few more moves to reach ★.', false);
+        return;
+      }
+      const [dr, dc] = deltas[cmds[step]];
+      const nr = rover[0] + dr;
+      const nc = rover[1] + dc;
+      step++;
+      if (nr < 0 || nr > 4 || nc < 0 || nc > 4) {
+        running = false;
+        setStatus('Step ' + step + ' drove off the grid. Undo or reset and adjust that turn.', false);
+        return;
+      }
+      if (isRock(nr, nc)) {
+        running = false;
+        setStatus('Step ' + step + ' bumped a rock. Change the move before it and test again.', false);
+        return;
+      }
+      trail.push([...rover]);
+      rover = [nr, nc];
+      render();
+      if (nr === lv.goal[0] && nc === lv.goal[1]) {
+        running = false;
+        const nextHint = levelIdx === 0 ? ' Try Level 2 or send camp interest below!' : ' Both levels cleared—send your camp interest below!';
+        setStatus('Beacon reached in ' + step + ' moves!' + nextHint, true);
+        return;
+      }
+      setTimeout(tick, 180);
+    }
+    tick();
+  });
+
+  const form = document.getElementById('interest-form');
+  const draftBox = document.getElementById('draft-box');
+  const draftText = document.getElementById('draft-text');
+  const draftMsg = document.getElementById('draft-msg');
+  const directMailto = document.getElementById('direct-mailto');
+
+  function buildEmail() {
+    const name = document.getElementById('parent-name').value.trim() || 'Parent / Guardian';
+    const age = document.getElementById('learner-age').value.trim() || '(not provided)';
+    const program = document.getElementById('program').value;
+    const schedule = document.getElementById('schedule').value.trim() || '(not provided)';
+    const goal = document.getElementById('goal').value.trim() || 'Tried Rover Route demo and interested in upcoming camp availability.';
+    const subject = 'ForgeWorks camp interest: ' + program;
+    const body = [
+      'Hi ForgeWorks team,',
+      '',
+      'I would like to check availability for an upcoming camp (max 6 seats per camp):',
+      '- Parent/guardian: ' + name,
+      '- Learner age: ' + age,
+      '- Preferred program: ' + program,
+      '- Time zone & possible times: ' + schedule,
+      '- What they want to build: ' + goal,
+      '',
+      'Please let us know open times and confirm fit before sending a Stripe payment link.'
+    ].join('\n');
+    const href = 'mailto:clearlinegroupllc@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    return { subject, body, href };
+  }
+
+  function showDraft(email, notice) {
+    draftBox.hidden = false;
+    draftText.textContent = 'To: clearlinegroupllc@gmail.com\nSubject: ' + email.subject + '\n\n' + email.body;
+    directMailto.href = email.href;
+    if (notice) draftMsg.firstChild.textContent = notice + ' ';
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = buildEmail();
+    showDraft(email, 'Email draft opened for');
+    window.location.href = email.href;
+  });
+
+  document.getElementById('copy-btn').addEventListener('click', async () => {
+    const email = buildEmail();
+    showDraft(email, 'Ready to paste to');
+    try {
+      await navigator.clipboard.writeText('To: clearlinegroupllc@gmail.com\nSubject: ' + email.subject + '\n\n' + email.body);
+      draftMsg.firstChild.textContent = 'Copied email text for ';
+    } catch {
+      draftMsg.firstChild.textContent = 'Copy the email text below for ';
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
