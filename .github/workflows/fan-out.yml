@@ -1,0 +1,25 @@
+name: site-fan-out
+on:
+  schedule:
+    - cron: "0 14 * * *" # daily 6am PT
+  workflow_dispatch: {}
+jobs:
+  link-and-uptime-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check live sites and internal links
+        run: |
+          set -e
+          for url in https://forgeworks-learning-live.pages.dev/ https://forgeworks-winter-house.pages.dev/ https://forgeworks-learning-live.pages.dev/coaching.html https://forgeworks-learning-live.pages.dev/pray.html; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$url")
+            echo "$url -> $code"
+            [ "$code" = "200" ] || { echo "FAIL: $url"; exit 1; }
+          done
+          for link in $(grep -oE 'href="[a-z0-9\-]+\.html"' *.html | sed 's/href="//;s/"//' | sort -u); do
+            [ -f "$link" ] || { echo "MISSING LOCAL FILE: $link"; exit 1; }
+          done
+          echo "All links resolve."
+      - name: Report
+        if: failure()
+        run: echo "A live site check failed - investigate."
